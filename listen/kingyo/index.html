@@ -40,5 +40,19 @@ h1{font-size:30px;font-weight:600;letter-spacing:.08em;margin-top:28px}
   </nav>
   <p class="foot"><a href="/music-kingyo.html">lyrics &amp; more →</a>　·　<a href="/">rakuen-rr.com</a></p>
 </main>
+<!-- Meta Pixel（2026.11.29：廣告測試用，只放 /listen/ 頁；ListenClick＝按了哪個平台） -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1727839032035129');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+ var p=(a.querySelector('span')||a).textContent.trim();var h=a.getAttribute('href');
+ if(/^https?:/.test(h)){fbq('trackCustom','ListenClick',{platform:p,song:location.pathname.split('/')[2]||''});}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1727839032035129&ev=PageView&noscript=1"/></noscript>
 </body>
 </html>
