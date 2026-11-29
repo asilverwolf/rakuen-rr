@@ -1395,6 +1395,70 @@
 
   <div class="collage-space">
   <!-- ═══ 專輯封面橫向輪播（16 首無縫）═══ -->
+    <!-- ═══ WATCH：首頁 MV 區（2026.11.29 新增；資料跟 watch.html 同一份，新的一支放最前面）═══ -->
+    <div class="home-watch" id="watch">
+      <div class="block-head">
+        <span class="block-tag">Watch</span>
+        <span class="block-rule"></span>
+      </div>
+      <span class="rail-label">Music videos — 畫面先動，聲音等你按</span>
+      <div class="hw-row" id="hwRow"></div>
+      <a class="hw-all" href="watch.html">All videos →</a>
+    </div>
+    <style>
+      .home-watch{position:relative;width:100%;max-width:1400px;margin:8px 0 96px;scroll-margin-top:84px;}
+      .hw-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+      .hw-card{position:relative;aspect-ratio:9/16;background:#04040A;overflow:hidden;display:block;text-decoration:none;color:#F0F0F5;border-radius:2px;}
+      .hw-card img,.hw-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,opacity .3s;}
+      .hw-card:hover video{transform:scale(1.03);opacity:.8;}
+      .hw-meta{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(to top,rgba(4,4,10,.95),rgba(4,4,10,0));font-family:'Space Mono',monospace;}
+      .hw-meta .t{font-size:14px;letter-spacing:.04em;}
+      .hw-meta .a{margin-top:4px;font-size:10px;color:#BBBBCC;letter-spacing:.12em;text-transform:uppercase;}
+      .hw-meta .d{margin-top:6px;font-size:10px;color:#888899;letter-spacing:.12em;}
+      .hw-tag{position:absolute;top:12px;right:12px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:#BBBBCC;border:1px solid rgba(240,240,245,.3);padding:5px 9px;text-transform:uppercase;background:rgba(4,4,10,.4);}
+      .hw-all{display:inline-block;margin-top:22px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#04040A;text-decoration:none;border-bottom:1px solid rgba(4,4,10,.3);padding-bottom:3px;}
+      @media(max-width:900px){.hw-row{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}
+        .hw-row::-webkit-scrollbar{display:none;} .hw-card{flex:0 0 44%;scroll-snap-align:start;}}
+      @media(max-width:600px){.hw-card{flex:0 0 62%;} .home-watch{margin:4px 0 64px;}}
+      @media (prefers-reduced-motion:reduce){.hw-card video{display:none;}}
+    </style>
+    <script>
+    (function(){
+      /* at＝公開時間（台北）；s＝點開從第幾秒播。新增 MV 時，watch.html 與這裡一起加 */
+      var MV=[
+       {t:'Hey Dirty Boy',a:'Irene Zang',v:'heydirtyboy',id:'MNgsIp-u9vY',s:107,at:'2027-01-15T20:00:00+08:00'},
+       {t:'BETWEEN',a:'Luna Liu',v:'between',id:'9RpT3RkDP84',s:49,at:'2027-01-01T20:00:00+08:00'},
+       {t:'界線',a:'Ari Lin',v:'jiexian',id:'-c8rXGgzQ6E',s:39,at:'2026-12-15T20:00:00+08:00'},
+       {t:'SIGNAL',a:'Irene Zang',v:'signal',id:'rnfrd4raDU4',s:40,at:'2026-12-01T00:00:00+08:00'},
+       {t:'비의 밤',a:'Irene Zang',v:'rainnight',id:'rlmugdDvl-s',s:63,at:'2026-11-30T20:00:00+08:00'},
+       {t:'金魚が漂う',a:'Ari Lin',v:'kingyo',id:'cZqNVJfhz1M',s:41,at:'2026-11-29T20:00:00+08:00'},
+       {t:'共犯',a:'Luna Liu',v:'kyouhan',id:'GZtJ-mkfOq4',s:145,at:'2026-11-28T20:00:00+08:00'}
+      ];
+      var now=Date.now();
+      function live(o){return now>=new Date(o.at).getTime();}
+      function md(iso){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit'}).formatToParts(new Date(iso));
+        return p.find(function(x){return x.type=='month'}).value+'.'+p.find(function(x){return x.type=='day'}).value;}
+      /* 已公開的放前面（新→舊）最多 3 支，其餘用最近的首播補滿 4 格 */
+      var out=MV.filter(live), up=MV.filter(function(o){return !live(o);}).reverse();
+      var pick=out.slice(0,3); pick=pick.concat(up.slice(0,4-pick.length));
+      if(pick.length<4) pick=pick.concat(out.slice(3,3+4-pick.length));
+      var row=document.getElementById('hwRow'); if(!row) return;
+      row.innerHTML=pick.map(function(o){var L=live(o);
+        var href=L?('https://www.youtube.com/watch?v='+o.id+'&t='+o.s+'s'):'watch.html';
+        return '<a class="hw-card" href="'+href+'"'+(L?' target="_blank" rel="noopener"':'')+'>'+
+          '<img src="watch-'+o.v+'.jpg" alt="'+o.t+' — music video" loading="lazy">'+
+          '<video muted loop playsinline preload="none" poster="watch-'+o.v+'.jpg" data-src="watch-'+o.v+'.mp4"></video>'+
+          '<span class="hw-tag">'+(L?'▶ Watch':'Soon')+'</span>'+
+          '<span class="hw-meta"><span class="t" style="display:block">'+o.t+'</span><span class="a" style="display:block">'+o.a+'</span>'+
+          '<span class="d" style="display:block">'+(L?'Out now':'Premieres '+md(o.at))+'</span></span></a>';}).join('');
+      var vids=[].slice.call(row.querySelectorAll('video'));
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+        if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else{v.pause();}});},{threshold:.25}):null;
+      vids.forEach(function(v){if(io)io.observe(v);else{v.src=v.dataset.src;v.play();}});
+    })();
+    </script>
+
     <div class="cover-rail-wrap" id="music">
       <div class="block-head">
         <span class="block-tag">Listen</span>
