@@ -4,40 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>RakuenɒuyɘЯ</title>
+<title>RakuenɒuyɘЯ — Links</title>
+<meta property="og:title" content="RakuenɒuyɘЯ">
+<meta property="og:description" content="Luna, Ari, Irene — three AI creators. Listen, watch, follow.">
+<meta property="og:image" content="https://rakuen-rr.com/cover-kyouhan.jpg">
 <style>
-body{background:#04040A;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;}
-img{height:60px;opacity:0;animation:f 0.5s ease forwards;}
-@keyframes f{to{opacity:0.9;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04040A;color:#F0F0F5;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang TC","Noto Sans TC",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:40px 20px 40px}
+main{width:100%;max-width:400px;text-align:center}
+.logo{height:44px;opacity:.9}
+.tag{font-size:11px;letter-spacing:.22em;opacity:.5;margin-top:10px;text-transform:uppercase}
+.new{display:block;margin-top:28px;color:inherit;text-decoration:none}
+.new img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.new .k{font-size:11px;letter-spacing:.22em;opacity:.55;margin-top:16px;text-transform:uppercase}
+.new h1{font-size:26px;font-weight:600;letter-spacing:.08em;margin-top:6px}
+.new .sub{font-size:12px;letter-spacing:.18em;opacity:.55;margin-top:6px;text-transform:uppercase}
+.next{font-size:12px;letter-spacing:.15em;opacity:.55;margin-top:14px}
+.links{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border:1px solid rgba(240,240,245,.22);color:#F0F0F5;text-decoration:none;font-size:15px;letter-spacing:.08em;transition:background .2s,border-color .2s}
+.links a:hover,.links a:active{background:rgba(240,240,245,.08);border-color:#F0F0F5}
+.links a span:last-child{font-size:12px;opacity:.5;letter-spacing:.15em}
+.links a.main{background:#F0F0F5;color:#04040A;border-color:#F0F0F5}
+.links a.main span:last-child{opacity:.6}
+h2{font-size:11px;font-weight:400;letter-spacing:.25em;opacity:.45;margin-top:30px;text-transform:uppercase}
+.foot{margin-top:36px;font-size:11px;letter-spacing:.2em;opacity:.4}
 </style>
 </head>
 <body>
-<img src="/logo-rakuen.png" alt="RakuenɒuyɘЯ">
+<main>
+  <img class="logo" src="/logo-rakuen.png" alt="RakuenɒuyɘЯ">
+  <p class="tag">Fictional, therefore real.</p>
+
+  <a class="new" id="new" href="/"><img id="nc" src="/cover-kyouhan.jpg" alt=""><p class="k">Latest</p><h1 id="nt">共犯</h1><p class="sub" id="na">Luna Liu</p></a>
+  <nav class="links">
+    <a class="main" id="nl" href="/listen/kyouhan/"><span>Listen</span><span>ALL PLATFORMS</span></a>
+    <a id="nm" href="https://youtu.be/GZtJ-mkfOq4"><span>Watch the MV</span><span>YOUTUBE</span></a>
+  </nav>
+  <p class="next" id="nx"></p>
+
+  <h2>Listen</h2>
+  <nav class="links">
+    <a href="https://open.spotify.com/artist/2KkGGnmFHMhoQCKZEDsfsS"><span>Spotify</span><span>ARTIST</span></a>
+    <a href="https://music.apple.com/artist/6806828240"><span>Apple Music</span><span>ARTIST</span></a>
+    <a href="https://www.kkbox.com/tw/tc/artist/L_cyVzy6gunFPqCTkC"><span>KKBOX</span><span>ARTIST</span></a>
+  </nav>
+
+  <h2>Watch &amp; Follow</h2>
+  <nav class="links">
+    <a href="https://www.youtube.com/channel/UCKLhxoUzGmeJGRhbIO4Co2A"><span>YouTube</span><span>MV</span></a>
+    <a href="https://www.tiktok.com/@rakuenuy"><span>TikTok</span><span>CLIPS</span></a>
+    <a href="/"><span>rakuen-rr.com</span><span>WEBSITE</span></a>
+  </nav>
+  <p class="foot">RakuenɒuyɘЯ — Luna · Ari · Irene</p>
+</main>
 <script>
-/* /ig — IG bio 導流追蹤頁：讓 Cloudflare Analytics 記到 /ig 路徑後轉首頁
-   2026.09.03 修正：原本固定 600ms 就跳走。
-   Cloudflare 的 beacon 是自動注入的（原始碼裡看不到，線上有），
-   但它要先下載 static.cloudflareinsights.com/beacon.min.js 才會回報，
-   手機冷啟動常常超過 600ms → 跳太快，這一次瀏覽根本沒被記到。
-   改成：beacon 載入完成後再等 250ms 才跳；最多等 2.5 秒保底。 */
-(function () {
-  var gone = false;
-  function go() { if (!gone) { gone = true; location.replace('/'); } }
-
-  function beaconReady() {
-    return !!document.querySelector('script[src*="cloudflareinsights.com"]') &&
-           !!window.__cfBeacon;
-  }
-
-  var t0 = Date.now();
-  (function poll() {
-    if (Date.now() - t0 > 2500) return go();        // 保底：最多 2.5 秒
-    if (beaconReady() && Date.now() - t0 > 600) {   // 至少停 600ms，讓 logo 不會閃
-      return setTimeout(go, 250);                    // 給 beacon 送出的時間
-    }
-    setTimeout(poll, 100);
-  })();
+/* /ig — IG 主頁連結頁（2026.11.30 起不再轉首頁）。
+   「Latest」照日期自動換：已到發行時間的最新一首放最上面；下一首顯示在下面。
+   新歌：在 R 加一行（新的放最前面）。l＝有 /listen/ 頁就填，沒有就連歌頁。 */
+var R=[
+ {t:'ARE YOU SURE',a:'Luna Liu',v:'areyousure',mv:'JnVGzR6Lk5o',at:'2027-03-01T20:00:00+08:00'},
+ {t:'自由のままで',a:'Ari Lin',v:'jiyuu',mv:'C2bthv7lOw0',at:'2027-02-15T20:00:00+08:00'},
+ {t:'STILL HERE',a:'Luna Liu',v:'stillhere',mv:'hsZsGEMRdTo',at:'2027-02-01T20:00:00+08:00'},
+ {t:'Hey Dirty Boy',a:'Irene Zang',v:'heydirtyboy',mv:'MNgsIp-u9vY',at:'2027-01-15T20:00:00+08:00'},
+ {t:'BETWEEN',a:'Luna Liu',v:'between',mv:'9RpT3RkDP84',at:'2027-01-01T20:00:00+08:00'},
+ {t:'界線',a:'Ari Lin',v:'jiexian',mv:'-c8rXGgzQ6E',at:'2026-12-15T20:00:00+08:00'},
+ {t:'SIGNAL',a:'Irene Zang',v:'signal',mv:'rnfrd4raDU4',at:'2026-12-01T00:00:00+08:00'},
+ {t:'비의 밤',a:'Irene Zang',v:'rainnight',mv:'rlmugdDvl-s',at:'2026-11-30T20:00:00+08:00',l:1},
+ {t:'金魚が漂う',a:'Ari Lin',v:'kingyo',mv:'cZqNVJfhz1M',at:'2026-11-29T20:00:00+08:00',l:1},
+ {t:'共犯',a:'Luna Liu',v:'kyouhan',mv:'GZtJ-mkfOq4',at:'2026-11-28T20:00:00+08:00',l:1}
+];
+(function(){
+ var now=Date.now(),cur=null,nxt=null;
+ for(var i=0;i<R.length;i++){var t=Date.parse(R[i].at);if(t<=now){cur=R[i];break;}nxt=R[i];}
+ if(!cur)return;
+ var page=cur.l?'/listen/'+cur.v+'/':'/music-'+cur.v+'.html';
+ document.getElementById('new').href=page;
+ document.getElementById('nc').src='/cover-'+cur.v+'.jpg';
+ document.getElementById('nc').alt=cur.t+' — '+cur.a;
+ document.getElementById('nt').textContent=cur.t;
+ document.getElementById('na').textContent=cur.a;
+ document.getElementById('nl').href=page;
+ document.getElementById('nm').href='https://youtu.be/'+cur.mv;
+ if(nxt){var d=new Date(Date.parse(nxt.at)+8*3600e3);document.getElementById('nx').textContent='Next — '+nxt.t+' · '+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0');}
 })();
+</script>
+<!-- Meta Pixel（同 /listen/ 頁；ListenClick 的 song 欄位記 "ig"） -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1727839032035129');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+ var p=(a.querySelector('span')||a).textContent.trim();var h=a.getAttribute('href');
+ fbq('trackCustom','ListenClick',{platform:p,song:'ig'});
+},true);
 </script>
 </body>
 </html>
