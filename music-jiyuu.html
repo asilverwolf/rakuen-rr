@@ -348,6 +348,11 @@ const GP=[
   {title:'共犯',artist:'Luna Liu',src:'audio/kyouhan.mp3',cover:'cover-kyouhan.jpg',page:'music-kyouhan.html'},
   {title:'자유 얼마야?',artist:'Irene Zang',src:'audio/jayu.mp3',cover:'cover-jayu.jpg',page:'music-jayu.html'},
 ];
+/* 2026.11.30 Aida「好 那試聽」：還沒發行的歌只放 30 秒副歌（audio/preview/），到發行日 00:00（台北）自動換整首。新歌：GP_REL 加一行、audio/preview/ 放一支。 */
+const GP_REL={signal:'2026-12-01',jiexian:'2026-12-15',between:'2027-01-01',heydirtyboy:'2027-01-15',stillhere:'2027-02-01',jiyuu:'2027-02-15',areyousure:'2027-03-01',matane:'2027-03-15',sayit:'2027-04-01',aida:'2027-04-15',youmetsu:'2027-05-01',jayu:'2027-05-15',noproof:''};
+function gpRel(k){if(!(k in GP_REL))return 0;var d=GP_REL[k];return Date.now()<(d?Date.parse(d+'T00:00:00+08:00'):Infinity)?(d||'-'):0;}
+GP.forEach(function(t){var k=t.src.replace(/^.*\/|\.mp3$/g,''),d=gpRel(k);if(d){t.src='audio/preview/'+k+'.mp3';t.artist+=d!=='-'?' · preview — full song '+d.slice(5).replace('-','.'):' · preview';}});
+
 const PAGE_IDX=5;
 const $g=i=>document.getElementById(i);
 const ga=$g('gpAudio')||$g('gp-audio');
