@@ -289,6 +289,9 @@ function loop(ts){
   raf=requestAnimationFrame(loop);
 }
 
+/* 2026.11.30 Aida「好 那試聽」：還沒發行的歌只放 30 秒副歌（audio/preview/），到發行日 00:00（台北）自動換整首。新歌：GP_REL 加一行、audio/preview/ 放一支。 */
+var GP_REL={signal:'2026-12-01',jiexian:'2026-12-15',between:'2027-01-01',heydirtyboy:'2027-01-15',stillhere:'2027-02-01',jiyuu:'2027-02-15',areyousure:'2027-03-01',matane:'2027-03-15',sayit:'2027-04-01',aida:'2027-04-15',youmetsu:'2027-05-01',jayu:'2027-05-15',noproof:''};
+function gpRel(k){if(!(k in GP_REL))return 0;var d=GP_REL[k];return Date.now()<(d?Date.parse(d+'T00:00:00+08:00'):Infinity)?(d||'-'):0;}
 function open_(i){
   idx=(i+SONGS.length)%SONGS.length;
   var o=SONGS[idx];
@@ -296,7 +299,7 @@ function open_(i){
   document.getElementById('lbTitle').textContent=o.t;
   document.getElementById('lbArtist').textContent=o.a;
   document.getElementById('lbPage').href=o.p;
-  au.pause(); au.src='audio/'+o.s+'.mp3'; au.currentTime=0; lvl=0; kick=0; rot=0; peak=0.02;
+  au.pause(); au.src=(gpRel(o.s)?'audio/preview/':'audio/')+o.s+'.mp3'; au.currentTime=0; lvl=0; kick=0; rot=0; peak=0.02;
   setPlayLabel(); lb.classList.add('on');
   if(!raf){ last=0; raf=requestAnimationFrame(loop); }
   play();
