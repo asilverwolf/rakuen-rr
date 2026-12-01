@@ -14,7 +14,8 @@ body{background:#04040A;color:#F0F0F5;font-family:-apple-system,BlinkMacSystemFo
 main{width:100%;max-width:400px;text-align:center}
 .logo{height:44px;opacity:.9}
 .tag{font-size:11px;letter-spacing:.22em;opacity:.5;margin-top:10px;text-transform:uppercase}
-.new{display:block;margin-top:28px;color:inherit;text-decoration:none}
+h2:first-of-type{margin-top:26px}
+.new{display:block;margin:16px auto 0;width:72%;color:inherit;text-decoration:none}
 .new img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .new .k{font-size:11px;letter-spacing:.22em;opacity:.55;margin-top:16px;text-transform:uppercase}
 .new h1{font-size:26px;font-weight:600;letter-spacing:.08em;margin-top:6px}
@@ -35,13 +36,6 @@ h2{font-size:11px;font-weight:400;letter-spacing:.25em;opacity:.45;margin-top:30
   <img class="logo" src="/logo-rakuen.png" alt="RakuenɒuyɘЯ">
   <p class="tag">Fictional, therefore real.</p>
 
-  <a class="new" id="new" href="/"><img id="nc" src="/cover-kyouhan.jpg" alt=""><p class="k">Latest</p><h1 id="nt">共犯</h1><p class="sub" id="na">Luna Liu</p></a>
-  <nav class="links">
-    <a class="main" id="nl" href="/listen/kyouhan/"><span>Listen</span><span>ALL PLATFORMS</span></a>
-    <a id="nm" href="https://youtu.be/GZtJ-mkfOq4"><span>Watch the MV</span><span>YOUTUBE</span></a>
-  </nav>
-  <p class="next" id="nx"></p>
-
   <h2>Listen</h2>
   <nav class="links">
     <a href="https://open.spotify.com/artist/2KkGGnmFHMhoQCKZEDsfsS"><span>Spotify</span><span>ARTIST</span></a>
@@ -55,11 +49,19 @@ h2{font-size:11px;font-weight:400;letter-spacing:.25em;opacity:.45;margin-top:30
     <a href="https://www.tiktok.com/@rakuenuy"><span>TikTok</span><span>CLIPS</span></a>
     <a href="/"><span>rakuen-rr.com</span><span>WEBSITE</span></a>
   </nav>
+  <h2>Latest</h2>
+  <a class="new" id="new" href="/"><img id="nc" src="/cover-kyouhan.jpg" alt=""><h1 id="nt">共犯</h1><p class="sub" id="na">Luna Liu</p></a>
+  <nav class="links">
+    <a class="main" id="nl" href="/listen/kyouhan/"><span>Listen</span><span>ALL PLATFORMS</span></a>
+    <a id="nm" href="https://youtu.be/GZtJ-mkfOq4"><span>Watch the MV</span><span>YOUTUBE</span></a>
+  </nav>
+  <p class="next" id="nx"></p>
+
   <p class="foot">RakuenɒuyɘЯ — Luna · Ari · Irene</p>
 </main>
 <script>
 /* /ig — IG 主頁連結頁（2026.11.30 起不再轉首頁）。
-   「Latest」照日期自動換：已到發行時間的最新一首放最上面；下一首顯示在下面。
+   （2026.12.01 Aida：平台連結放上面、Latest 放最下面當當期宣傳）「Latest」照日期自動換：已到發行時間的最新一首放最上面；下一首顯示在下面。
    新歌：在 R 加一行（新的放最前面）。l＝有 /listen/ 頁就填，沒有就連歌頁。 */
 var R=[
  {t:'ARE YOU SURE',a:'Luna Liu',v:'areyousure',mv:'JnVGzR6Lk5o',at:'2027-03-01T20:00:00+08:00'},
