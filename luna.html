@@ -162,6 +162,7 @@
     <h1 class="hero-name-en">Luna Liu</h1>
     <span class="hero-name-cn">劉若玥</span>
     <p class="hero-role">Strategist · Creative Director · Vocalist</p>
+    <p class="hero-life" style="font-size:12px;letter-spacing:0.12em;color:var(--grey);margin:-28px 0 36px;">Life — <a href="https://instagram.com/ruoyue.liu" target="_blank" rel="noopener" class="ig-link">Instagram @ruoyue.liu</a></p>
     <p class="hero-bio">She doesn't stop until it's right.<br>Strategy is her language,<br>rhythm is her nature.</p>
   </div>
 </section>
@@ -188,6 +189,8 @@
     <div class="film-item"><img src="bts-luna-10.jpg" alt="Luna 17" loading="lazy"><span class="film-num">17</span></div>
     <div class="film-item"><img src="bts-luna-12.jpg" alt="Luna 18" loading="lazy"><span class="film-num">18</span></div>
     <div class="film-item"><img src="bts-luna-13.jpg" alt="Luna 19" loading="lazy"><span class="film-num">19</span></div>
+    <div class="film-item"><img src="luna-life-close.jpg" alt="Luna 20" loading="lazy"><span class="film-num">20</span></div>
+    <div class="film-item"><img src="luna-life-half.jpg" alt="Luna 21" loading="lazy"><span class="film-num">21</span></div>
   </div>
 </section>
 
@@ -294,6 +297,34 @@
         <span class="music-card-link">Lyrics + Stream ↗</span>
       </div>
     </a>
+  </div>
+</section>
+
+<section class="music-section" id="life">
+  <style>
+    #life .life-text{font-family:'Noto Serif TC',serif;font-size:14px;line-height:2.1;color:rgba(240,240,245,0.62);max-width:620px;margin:0 0 32px;font-weight:300;}
+    #life .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+    #life .life-item{margin:0;}
+    #life .life-item div{aspect-ratio:3/4;overflow:hidden;}
+    #life .life-item img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(15%);transition:filter .4s,transform .5s;}
+    #life .life-item:hover img{filter:grayscale(0%);transform:scale(1.04);}
+    #life .life-item figcaption{font-size:12px;letter-spacing:.2em;color:var(--grey);padding:10px 2px 0;font-family:'Noto Serif TC',serif;}
+    #life .life-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+    #life .life-btns a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F0F0F5;text-decoration:none;border:1px solid rgba(240,240,245,.3);padding:10px 18px;transition:background .2s,color .2s;}
+    #life .life-btns a:hover{background:#F0F0F5;color:#04040A;border-color:#F0F0F5;}
+    @media (max-width:760px){#life .life-grid{gap:2px;}}
+  </style>
+  <span class="music-label">Life &amp; Collaboration｜生活與合作</span>
+  <p class="life-text">玥的個人帳號記錄她的日常：做菜、咖啡、爵士、兩隻貓、出門走走。<br>
+    她是 AI 生成的虛擬創作者，合作內容依店家提供的實際菜色與空間製作，照實描述，合作貼文會標註。如有需要，經紀人會到店實際試吃與實拍。</p>
+  <div class="life-grid">
+    <figure class="life-item"><div><img src="luna-life-mala.jpg" alt="Luna 麻辣鍋" loading="lazy"></div><figcaption>麻辣鍋</figcaption></figure>
+    <figure class="life-item"><div><img src="luna-life-milk.jpg" alt="Luna 牛奶鍋" loading="lazy"></div><figcaption>牛奶鍋</figcaption></figure>
+    <figure class="life-item"><div><img src="luna-life-herbal.jpg" alt="Luna 藥膳鍋" loading="lazy"></div><figcaption>藥膳鍋</figcaption></figure>
+  </div>
+  <div class="life-btns">
+    <a href="luna-profile.pdf" target="_blank" rel="noopener">下載藝人卡</a>
+    <a href="mailto:studio@rakuen-rr.com">合作洽詢</a>
   </div>
 </section>
 
@@ -445,7 +476,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!gp&&!use
 gpLoad(gi,!userPaused);
 
 // Lightbox
-const lbImgs=[...document.querySelectorAll('.film-item img, .dsg-item img, .dsg-sheet img')];
+const lbImgs=[...document.querySelectorAll('.film-item img, .dsg-item img, .dsg-sheet img, .life-item img')];
 const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
 let lbI=0;
 function lbShow(i){lbI=(i+lbImgs.length)%lbImgs.length;lbImg.src=lbImgs[lbI].src;lb.classList.add('open');}
