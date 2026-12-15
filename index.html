@@ -1106,6 +1106,10 @@
     border-color: rgba(240,240,245,0.5);
     color: var(--white);
   }
+  .hero-what { margin:18px 0 0; font-size:11px; font-weight:300; letter-spacing:0.28em; text-transform:uppercase; color:var(--grey); opacity:0; animation: fade-in 1s 2.2s forwards; max-width:calc(100vw - 32px); }
+  .hero-what i { font-style:normal; opacity:0.5; margin:0 0.5em; }
+  .hero-what span { white-space:nowrap; }
+  @media (max-width:600px){ .hero-what{ font-size:9px; letter-spacing:0.22em; line-height:2; } .hero-what span{ display:block; } .hero-what i{ display:none; } }
   .hero-latest { display:flex; justify-content:center; max-width:calc(100vw - 32px); opacity:0; animation: fade-in 1s 2.8s forwards; }
   .hero-latest a { display:inline-flex; align-items:center; gap:14px; padding:10px 18px;
     border:1px solid rgba(240,240,245,0.18); color:var(--white); text-decoration:none;
@@ -1319,7 +1323,7 @@
     .rr-social-label{font-size:9px;letter-spacing:.3em;width:100%;text-align:center;}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"RakuenɒuyɘЯ","alternateName":["Rakuen Reyuan","RakuenReyuan","R.R","Rakuen","Rakuen RR","RakuenRR","rakuen.rr","rakuen-rr","Rakuenuy","樂園","樂園 RakuenɒuyɘЯ"],"url":"https://rakuen-rr.com/","description":"Music by Luna, Ari & Irene. Fictional, therefore real.","image":"https://rakuen-rr.com/cover-noproof.jpg","member":[{"@type":"Person","name":"Luna Liu","alternateName":["劉若玥","劉若玥 Luna"],"url":"https://rakuen-rr.com/luna"},{"@type":"Person","name":"Ari Lin","alternateName":["林書亞","林書亞 Ari"],"url":"https://rakuen-rr.com/ari"},{"@type":"Person","name":"Irene Zang","alternateName":["臧映然","臧映然 Irene"],"url":"https://rakuen-rr.com/irene"}],"sameAs":["https://open.spotify.com/artist/2KkGGnmFHMhoQCKZEDsfsS","https://www.instagram.com/rakuen.rr/","https://www.youtube.com/channel/UCKLhxoUzGmeJGRhbIO4Co2A","https://music.apple.com/artist/6806828240","https://www.tiktok.com/@rakuen.rr","https://www.kkbox.com/tw/tc/artist/L_cyVzy6gunFPqCTkC"]}
+{"@context":"https://schema.org","@type":"MusicGroup","name":"RakuenɒuyɘЯ","alternateName":["Rakuen Reyuan","RakuenReyuan","R.R","Rakuen","Rakuen RR","RakuenRR","rakuen.rr","rakuen-rr","Rakuenuy","樂園","樂園 RakuenɒuyɘЯ"],"url":"https://rakuen-rr.com/","description":"Three AI creators, three languages. Music and music videos by Luna Liu, Ari Lin & Irene Zang. Fictional, therefore real.","image":"https://rakuen-rr.com/cover-noproof.jpg","member":[{"@type":"Person","name":"Luna Liu","alternateName":["劉若玥","劉若玥 Luna"],"url":"https://rakuen-rr.com/luna"},{"@type":"Person","name":"Ari Lin","alternateName":["林書亞","林書亞 Ari"],"url":"https://rakuen-rr.com/ari"},{"@type":"Person","name":"Irene Zang","alternateName":["臧映然","臧映然 Irene"],"url":"https://rakuen-rr.com/irene"}],"sameAs":["https://open.spotify.com/artist/2KkGGnmFHMhoQCKZEDsfsS","https://www.instagram.com/rakuen.rr/","https://www.youtube.com/channel/UCKLhxoUzGmeJGRhbIO4Co2A","https://music.apple.com/artist/6806828240","https://www.tiktok.com/@rakuen.rr","https://www.kkbox.com/tw/tc/artist/L_cyVzy6gunFPqCTkC"]}
 </script>
 </head>
 <body>
@@ -1363,6 +1367,7 @@
 
   <div class="hero-center">
     <div id="heroLogo" style="background:transparent;isolation:auto;"><img src="logo-main.png" alt="R.R" style="width:clamp(180px,24vw,340px);display:block;margin:0 auto;opacity:0.95;"></div>
+    <p class="hero-what"><span>Three AI creators</span><i>·</i><span>Three languages</span><i>·</i><span>Music &amp; music videos</span></p>
     <div class="hero-play" id="heroPlayArea">
       <button class="hero-play-btn" id="heroPlayBtn" onclick="heroPlayToggle()">
         <span id="heroPlayIcon">▶</span>
