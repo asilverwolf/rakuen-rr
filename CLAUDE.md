@@ -64,6 +64,7 @@ RakuenɒuyɘЯ（R.R）官方網站。純靜態 HTML/CSS/JS，無框架、無 bu
 
 ## 相關文件
 
-核心設定：Setting Doc/（characters_bible.md / brand_core.md / workspace_map.md / progress_snapshot.md）
+核心設定：Setting Doc/（characters_bible.md / brand_core.md / workspace_map.md / 樂園週況.md）
 IG 工作流程：Setting Doc/rakuen_rr_IG_workflow.md
-改完官網記得回報，由 Ari 更新 progress_snapshot.md。
+改完官網記得回報，寫進 Setting Doc/樂園週況.md。
+每首新歌：music 頁、listen/{slug}/ 頁、全站播放陣列、/ig、sitemap 一起加，再跑官網健檢.py（CANON、LISTEN 也要加）。
