@@ -7,10 +7,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#04040A">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shapes | R.R — 16 songs. 16 shapes. Nothing was drawn.</title>
+<title>Shapes | R.R — Every song has a shape. Nothing was drawn.</title>
   <link rel="canonical" href="https://rakuen-rr.com/shapes">
-<meta name="description" content="Every line is the real loudness of that moment in the song. Nothing here was drawn. 16 songs by Luna, Ari &amp; Irene — free to stream.">
-<meta property="og:title" content="16 songs. 16 shapes. Nothing was drawn.">
+<meta name="description" content="Every line is the real loudness of that moment in the song. Nothing here was drawn. Songs by Luna, Ari &amp; Irene — free to stream.">
+<meta property="og:title" content="Every song has a shape. Nothing was drawn.">
 <meta property="og:description" content="Each line is the actual loudness of that moment in the song. Run it a hundred times — same picture. Click any shape to hear it.">
 <meta property="og:image" content="https://rakuen-rr.com/wf/sheet16.jpg">
 <meta property="og:url" content="https://rakuen-rr.com/shapes">
@@ -95,7 +95,7 @@ footer a{color:var(--grey);text-decoration:none;margin:0 8px;}
 </nav>
 
 <header>
-  <h1>16 songs.<br>16 shapes.</h1>
+  <h1><span class="n-songs">17</span> songs.<br><span class="n-songs">17</span> shapes.</h1>
   <p class="sub">Nothing here was drawn.</p>
   <p class="lede">
     Each line is the <b>actual loudness</b> of that moment in the song.<br>
@@ -105,7 +105,7 @@ footer a{color:var(--grey);text-decoration:none;margin:0 8px;}
   </p>
   <p class="zh">
     每一條線的長度，是那首歌在那一刻的真實音量。<br>
-    十六張共用同一把尺 —— 大聲的歌就是比較大朵。
+    每一張共用同一把尺 —— 大聲的歌就是比較大朵。
   </p>
   <p class="hint">Click any shape — it moves with the song</p>
 </header>
@@ -127,12 +127,13 @@ footer a{color:var(--grey);text-decoration:none;margin:0 8px;}
   <figure class="cell" data-i="13"><img src="wf/wf-heydirtyboy.jpg" alt="The shape of Hey Dirty Boy" loading="lazy" width="1080" height="1080"><figcaption>Hey Dirty Boy</figcaption></figure>
   <figure class="cell" data-i="14"><img src="wf/wf-rainnight.jpg" alt="The shape of 비의 밤" loading="lazy" width="1080" height="1080"><figcaption>비의 밤</figcaption></figure>
   <figure class="cell" data-i="15"><img src="wf/wf-jayu.jpg" alt="The shape of 자유 얼마야?" loading="lazy" width="1080" height="1080"><figcaption>자유 얼마야?</figcaption></figure>
+  <figure class="cell" data-i="16"><img src="wf/wf-rider.jpg" alt="The shape of RIDER" loading="lazy" width="1080" height="1080"><figcaption>RIDER</figcaption></figure>
 </div>
 
 <div class="outro">
-  Sixteen songs. Four languages. All free to stream.
-  <a class="cta" href="what-we-do.html">Listen to all 16 →</a>
-  <div class="fine">十六首歌，四種語言，全部可以免費聽完。</div>
+  <span class="n-songs">17</span> songs. Four languages. All free to stream.
+  <a class="cta" href="what-we-do.html">Listen to all →</a>
+  <div class="fine">每一首歌，四種語言，全部可以免費聽完。</div>
 </div>
 
 <div id="lb">
@@ -196,8 +197,10 @@ var SONGS=[
  {t:'SAY IT',a:'Irene Zang',s:'sayit',p:'music-sayit.html'},
  {t:'Hey Dirty Boy',a:'Irene Zang',s:'heydirtyboy',p:'music-heydirtyboy.html'},
  {t:'비의 밤',a:'Irene Zang',s:'rainnight',p:'music-rainnight.html'},
- {t:'자유 얼마야?',a:'Irene Zang',s:'jayu',p:'music-jayu.html'}
+ {t:'자유 얼마야?',a:'Irene Zang',s:'jayu',p:'music-jayu.html'},
+ {t:'RIDER',a:'Luna Liu',s:'rider',p:'music-rider.html'}
 ];
+[].forEach.call(document.querySelectorAll('.n-songs'),function(e){e.textContent=SONGS.length});
 
 /* grid（靜態寫入，不靠 JS 也要看得到 → 由伺服器端已產生的 figure 為主，
    這裡只在 grid 為空時補上，避免爬蟲抓不到） */
