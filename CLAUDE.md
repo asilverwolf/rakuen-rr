@@ -53,14 +53,15 @@ RakuenɒuyɘЯ（R.R）官方網站。純靜態 HTML/CSS/JS，無框架、無 bu
 - 對外視覺必壓 RakuenɒuyɘЯ 基礎版 Logo
 - 不解釋、不教育、不強推；**不詮釋、但不隱瞞是 AI**（2026.10.13 Aida 同意，與 Spotify 簡介「Three AI creators」、DistroKid AI persona 一致）
 - 首頁 `<!-- LATEST:BEGIN -->…<!-- LATEST:END -->` 是「最新發行」橫幅，每週五由 Mac mini 換成當週新歌，改首頁時不要動這兩個標記
-- 音樂下載免費（Free to keep, free to share — not for commercial use）
+- 官網目前沒有任何下載按鈕（免費或付費都沒有），歌只在站上播放（2026.12.25 實查）
 - 對外時間承諾（如出貨時程）未確定前一律寫 Coming Soon，不寫具體週數
 
 ## 金流（現況）
 
 - Lemon Squeezy＝數位內容（訂閱／單曲買斷），store：rakuen-rr.lemonsqueezy.com，**已 Live**（2026.07.14 審核通過；07.16 首筆真實訂單 AIDA US$2；07.20 W-8 已簽，可撥款）
 - 綠界＝實體商品（暫緩，等有實體商品再啟動）
-- 定價：贊助 US$3/月、完整 US$8/月、單曲 US$2、年度包 US$25、折扣碼 RAKUEN10
+- 🔴 2026.12.25 實查：全站只剩頁尾贊助那一行（rr-support）連到 Lemon Squeezy，沒有單曲／訂閱／年度包按鈕。Lemon Squeezy 2027.03.31 停止收款，數位金流不續、不換平台 → 3/15 前後把那一行從全站拿掉
+- 舊定價（贊助 US$3/月、完整 US$8/月、單曲 US$2、年度包 US$25、折扣碼 RAKUEN10）已不在站上，只留作紀錄
 
 ## 相關文件
 
