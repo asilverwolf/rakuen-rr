@@ -69,3 +69,8 @@ RakuenɒuyɘЯ（R.R）官方網站。純靜態 HTML/CSS/JS，無框架、無 bu
 IG 工作流程：Setting Doc/rakuen_rr_IG_workflow.md
 改完官網記得回報，寫進 Setting Doc/樂園週況.md。
 每首新歌：music 頁、listen/{slug}/ 頁、全站播放陣列、/ig、sitemap 一起加，再跑官網健檢.py（CANON、LISTEN 也要加）。
+
+## 編號:5C（2026.12.28）
+- 歌頁 `music-5c.html`、`cover-5c.jpg` 是暫用封面，正式封面由 Aida 之後補
+- 歌單陣列裡這首標 `solo:true`：隨機與自動下一首會跳過它，歌頁也不自動開播；要聽就自己按
+- `5c.html` 網址固定，不改名、不移除；不放連結、不進 sitemap、保持 noindex

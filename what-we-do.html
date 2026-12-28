@@ -554,6 +554,21 @@
       </div>
     </a>
 
+    <!-- 編號:5C -->
+    <a class="item-card reveal" data-cat="音樂" href="music-5c.html" style="animation-delay:0.12s">
+      <div class="item-visual" style="padding:0;">
+        <img src="cover-5c.jpg" style="width:100%;height:100%;object-fit:cover;" alt="編號:5C">
+      </div>
+      <div class="item-body">
+        <span class="item-cat">Music</span>
+        <p class="item-title">編號:5C</p>
+        <p class="item-sub">Luna Liu 劉若玥 · 個人單曲 · 2026</p>
+        <div class="item-footer">
+          <button class="item-play" onclick="event.preventDefault();event.stopPropagation();gpLoad(17,true);">&#9654; Play</button>
+        </div>
+      </div>
+    </a>
+
     <!-- RIDER -->
     <a class="item-card reveal" data-cat="音樂" href="music-rider.html" style="animation-delay:0.12s">
       <div class="item-visual" style="padding:0;">
@@ -1077,6 +1092,7 @@ const GP=[
   {title:'共犯',artist:'Luna Liu',src:'audio/kyouhan.mp3',cover:'cover-kyouhan.jpg',page:'music-kyouhan.html'},
   {title:'자유 얼마야?',artist:'Irene Zang',src:'audio/jayu.mp3',cover:'cover-jayu.jpg',page:'music-jayu.html'},
   {title:'RIDER',artist:'Luna Liu',src:'audio/rider.mp3',cover:'cover-rider.jpg',page:'music-rider.html'},
+  {title:'編號:5C',artist:'Luna Liu',src:'audio/5c.mp3',cover:'cover-5c.jpg',page:'music-5c.html',solo:true},
 ];
 /* 2026.11.30 Aida「好 那試聽」：還沒發行的歌只放 30 秒副歌（audio/preview/），到發行日 00:00（台北）自動換整首。新歌：GP_REL 加一行、audio/preview/ 放一支。 */
 const GP_REL={signal:'2026-12-01',jiexian:'2026-12-15',between:'2027-01-01',heydirtyboy:'2027-01-15',stillhere:'2027-02-01',jiyuu:'2027-02-15',areyousure:'2027-03-01',matane:'2027-03-15',sayit:'2027-04-01',aida:'2027-04-15',youmetsu:'2027-05-01',jayu:'2027-05-15',rider:'2026-12-21',noproof:''};
@@ -1094,7 +1110,7 @@ let gi,gp=false,gpResume=0,gpArmed=false,gpLastSave=0;
 let userPaused=gpFresh&&gpSt.u===true;
 if(PAGE_IDX>=0){gi=PAGE_IDX;if(gpFresh&&gpSt.i===gi)gpResume=gpSt.t||0;}
 else if(gpFresh){gi=gpSt.i;gpResume=gpSt.t||0;}
-else{gi=Math.floor(Math.random()*GP.length);userPaused=false;}
+else{do{gi=Math.floor(Math.random()*GP.length)}while(GP[gi].solo);userPaused=false;}
 function gpSave(){try{localStorage.setItem('rr_gp',JSON.stringify({i:gi,t:ga.currentTime||0,u:userPaused,ts:Date.now()}))}catch(e){}}
 function gpUpd(){if(ge.p)ge.p.innerHTML=gp?'&#9646;&#9646;':'&#9654;';}
 function gpArm(){if(gpArmed)return;gpArmed=true;
@@ -1125,7 +1141,7 @@ function gpToggle(){if(gp){ga.pause();gp=false;userPaused=true;gpUpd();gpSave();
 let gpShuffle=true,gpRepeat=false;
 function gpToggleShuffle(){gpShuffle=!gpShuffle;const b=document.getElementById("gp-shuffle");if(b)b.classList.toggle("active",gpShuffle);}
 function gpToggleRepeat(){gpRepeat=!gpRepeat;const b=document.getElementById("gp-repeat");if(b)b.classList.toggle("active",gpRepeat);}
-function gpNext(){gpResume=0;if(gpShuffle){let n=Math.floor(Math.random()*GP.length);if(GP.length>1)while(n===gi)n=Math.floor(Math.random()*GP.length);gpLoad(n,true);}else{gpLoad(gi+1,true);}}
+function gpNext(){gpResume=0;if(gpShuffle){let n=Math.floor(Math.random()*GP.length);while(n===gi||GP[n].solo)n=Math.floor(Math.random()*GP.length);gpLoad(n,true);}else{let n=(gi+1)%GP.length;while(GP[n].solo)n=(n+1)%GP.length;gpLoad(n,true);}}
 function gpPrev(){gpResume=0;gpLoad(gi-1,true);}
 function gpUpdateBtn(){gpUpd();}
 function gpHide(){const w=$g('global-player')||$g('gp');if(w)w.classList.add('hidden');}

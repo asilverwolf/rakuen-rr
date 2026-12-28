@@ -2130,6 +2130,7 @@
     {type:'music',title:'共犯',      meta:'Luna Liu',           href:'music-kyouhan.html',    img:'cover-kyouhan.jpg',    date:'2026-07-17', gpIdx:14},
     {type:'music',title:'자유 얼마야?', meta:'Irene Zang',         href:'music-jayu.html',       img:'cover-jayu.jpg',       date:'2026-08-04', gpIdx:15},
     {type:'music',title:'RIDER',     meta:'Luna Liu',           href:'music-rider.html',      img:'cover-rider.jpg',      date:'2026-12-21', gpIdx:16},
+    {type:'music',title:'編號:5C',   meta:'Luna Liu',           href:'music-5c.html',         img:'cover-5c.jpg',         date:'2026-12-28', gpIdx:17},
   ];
   const CLIENTS = [
   ];
@@ -2251,6 +2252,7 @@ const GP=[
   {title:'共犯',artist:'Luna Liu',src:'audio/kyouhan.mp3',cover:'cover-kyouhan.jpg',page:'music-kyouhan.html'},
   {title:'자유 얼마야?',artist:'Irene Zang',src:'audio/jayu.mp3',cover:'cover-jayu.jpg',page:'music-jayu.html'},
   {title:'RIDER',artist:'Luna Liu',src:'audio/rider.mp3',cover:'cover-rider.jpg',page:'music-rider.html'},
+  {title:'編號:5C',artist:'Luna Liu',src:'audio/5c.mp3',cover:'cover-5c.jpg',page:'music-5c.html',solo:true},
 ];
 /* 2026.11.30 Aida「好 那試聽」：還沒發行的歌只放 30 秒副歌（audio/preview/），到發行日 00:00（台北）自動換整首。新歌：GP_REL 加一行、audio/preview/ 放一支。 */
 const GP_REL={signal:'2026-12-01',jiexian:'2026-12-15',between:'2027-01-01',heydirtyboy:'2027-01-15',stillhere:'2027-02-01',jiyuu:'2027-02-15',areyousure:'2027-03-01',matane:'2027-03-15',sayit:'2027-04-01',aida:'2027-04-15',youmetsu:'2027-05-01',jayu:'2027-05-15',rider:'2026-12-21',noproof:''};
@@ -2299,7 +2301,7 @@ function gpToggle(){if(gp){ga.pause();gp=false;userPaused=true;gpUpd();gpSave();
 let gpShuffle=true,gpRepeat=false;
 function gpToggleShuffle(){gpShuffle=!gpShuffle;const b=$g('gp-shuffle');if(b)b.classList.toggle('active',gpShuffle);}
 function gpToggleRepeat(){gpRepeat=!gpRepeat;const b=$g('gp-repeat');if(b)b.classList.toggle('active',gpRepeat);}
-function gpNext(){gpResume=0;if(gpShuffle){let n=Math.floor(Math.random()*GP.length);if(GP.length>1)while(n===gi)n=Math.floor(Math.random()*GP.length);gpLoad(n,true);}else{gpLoad(gi+1,true);}}
+function gpNext(){gpResume=0;if(gpShuffle){let n=Math.floor(Math.random()*GP.length);while(n===gi||GP[n].solo)n=Math.floor(Math.random()*GP.length);gpLoad(n,true);}else{let n=(gi+1)%GP.length;while(GP[n].solo)n=(n+1)%GP.length;gpLoad(n,true);}}
 function gpPrev(){gpResume=0;gpLoad(gi-1,true);}
 function gpUpdateBtn(){gpUpd();}
 function gpHide(){const w=$g('global-player')||$g('gp');if(w)w.classList.add('hidden');}
