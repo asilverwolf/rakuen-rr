@@ -70,7 +70,7 @@ IG 工作流程：Setting Doc/rakuen_rr_IG_workflow.md
 改完官網記得回報，寫進 Setting Doc/樂園週況.md。
 每首新歌：music 頁、listen/{slug}/ 頁、全站播放陣列、/ig、sitemap 一起加，再跑官網健檢.py（CANON、LISTEN 也要加）。
 
-## 編號:5C（2026.12.28）
-- 歌頁 `music-5c.html`、`cover-5c.jpg` 是暫用封面，正式封面由 Aida 之後補
-- 歌單陣列裡這首標 `solo:true`：隨機與自動下一首會跳過它，歌頁也不自動開播；要聽就自己按
-- `5c.html` 網址固定（NFC 用），不改名、不移除；2026.12.28 傍晚 Aida「直接給搜尋」→ 可收錄、在 sitemap；官網其他頁仍不放連結、不宣傳；文章與歌詞不改
+## 編號:5C（2026.12.29 起先隱藏）
+- Aida 2026.12.29 19:51：「5c跟音樂都先隱藏好了 31討論完再說」→ 全站拿掉：歌單陣列、卡片、Shapes、sitemap、音檔與封面都移除
+- `5c.html`、`music-5c.html` 兩個網址保留，內容是空白頁（noindex）；網址不改名（`5c.html` 是 NFC 用）
+- 要恢復：等 Aida 說，再從 git 歷史還原；在那之前不要自行加回、不放連結、不宣傳
